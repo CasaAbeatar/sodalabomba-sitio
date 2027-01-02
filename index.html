@@ -670,16 +670,6 @@ var MENU=[
   ["Bebida de 2,5 L",[],"Coca-Cola y Pepsi.",[['Bebida',["Coca-Cola Normal/Zero@2500", "Pepsi@2500"]]]],
   ["Bebida de 3 L",[],"Coca-Cola, Canada Dry y Mirinda.",[['Bebida',["Coca-Cola Normal/Zero@3000", "Canada Dry Ginger Ale@3000", "Mirinda Piña@3000"]]]]
  ]},
- {h:"Deportivas y energéticas",i:[
-  ["Gatorade",[],"",[["Sabor",["Fruit Punch 600 mL@1000", "Berry Blue 600 mL@1000", "Grape 600 mL@1000", "Zero Glacier Freeze 600 mL@1000", "Zero Ponche de frutas 600 mL@1000"]]]],
-  ["Powerade",[],"",[["Sabor y tamaño",["Ponche de frutas 600 mL@1200", "Zero Mixed Berry 591 mL@1200"]]]],
-  ["Electrolit Fresa 625 mL",[m('2.000')]],
-  ["Maxxx Energy",[],"",[["Sabor",["Apple Kiwi 350 mL@2000", "Guaraná Fizz 350 mL@2000", "Sandía Bite 350 mL@2000", "Strawberry Savage 350 mL@2000"]]]],
-  ["Maxi Malta Original 350 mL",[m('1.300')]],
-  ["Monster Mango Loco 473 mL",[m('2.000')]],
-  ["Fury Energy Gold Strike 500 mL",[m('1.000')]],
-  ["Jet Original 600 mL",[m('1.200')]]
- ]},
  {h:"Tés y jugos",i:[
   ["Tropical",[],"",[["Sabor",["Té blanco Cero arándano 500 mL@1000", "Té blanco Cero frambuesa 500 mL@1000", "Té blanco Cero frutas tropicales 500 mL@1000", "Té blanco arándano, bajo en calorías 500 mL@1000", "Té negro melocotón 500 mL@1000", "Té negro limón 500 mL@1000", "Té verde manzana verde 500 mL@1000"]]]],
   ["Hi-C Té limón 330 mL",[m('700')]],
@@ -687,21 +677,8 @@ var MENU=[
   ["Dos Pinos",[],"",[["Sabor y tamaño",["Jugo de naranja 250 mL@700", "Jugo de naranja 500 mL@1200"]]]],
   ["Kern's",[],"",[["Sabor",["Pera 330 mL@700", "Frutas tropicales 330 mL@700", "Manzana 330 mL@700"]]]]
  ]},
- {h:"Leches y aguas",i:[
-  ["Fresco Leche",[],"",[["Sabor",["Fresa 250 mL@750", "Chocolate 250 mL@750", "Vainilla 250 mL@750"]]]],
-  ["Dos Pinos",[],"",[["Sabor",["Bebida de leche con avena 250 mL@750", "Leche semidescremada 2% 250 mL@750"]]]],
-  ["Me Latte",[],"Café frío en varios sabores.",[["Sabor",["Cappuccino 250 mL@1500", "Mocha 250 mL@1500", "Vainilla 250 mL@1500"]]]],
-  ["Cristal 600 mL",[m('1.000')]],
-  ["Alpina Agua Pura 1 L",[m('1.500')]],
-  ["Ecoverde Agua de pipa 500 mL",[m('1.500')]],
-  ["H2OH!",[],"",[["Sabor",["Lima-limón 600 mL@1000", "Toronja pink 600 mL@1000"]]]],
-  ["Cielo con gas",[],"",[["Sabor",["Maracuyá 670 mL@1000", "Fresa kiwi 670 mL@1000", "Limón 670 mL@1000"]]]]
- ]},
  {h:"Refrescos",i:[
     ['Refresco natural',[m('1.000')],FL.es]
- ]},
- {h:'Bebidas calientes',i:[
-  ['Bebida caliente',[],'Café, agua dulce, chocolate o té.',[['Bebida',['Café negro@1000','Café con leche@1200','Agua dulce negra@1000','Agua dulce con leche@1200','Chocolate@1500','Té@800']]]]
  ]}
 ]},
 {t:'Postres',g:[
@@ -1096,7 +1073,7 @@ var AGOTADO=[];function isAgN(n){return AGOTADO.indexOf(n)>=0}function isAg(x){r
 var _ch=ctlHtml;ctlHtml=function(x){return isAg(x)?'<span class="agt">'+S('Agotado')+'</span>':_ch(x)};
 window.setAgotado=function(l){AGOTADO=l||[];Object.keys(qty).forEach(function(k){if(isAgN(ITEMS[k].n))delete qty[k]});drawAll();refresh()};
 function catGroups(){return GR.map(function(g){return{n:g.t.length>1?g.n:'',l:g.t.map(function(t){return{t:t,id:'s-'+idx(t)}})}})}
-var DRINK=/^(Gaseosa|Refresco|Té|Agua|Batido|Milkshakes|Bebida caliente|Gallo pinto \+ bebida|Combo|Granizado)/;
+var DRINK=/^(Gaseosa|Refresco|Té|Agua|Batido|Milkshakes|Gallo pinto \+ bebida|Combo|Granizado)/;
 /* Aviso de bebida grande: pollo entero o 4 o más piezas sumando todo el carrito, sin ninguna bebida. Un cuarto son 2 piezas y un pedido de alitas 5x cuenta como 2 piezas (23 oct). */
 var PZ={'Pollo frito':2,'Cuarto asado':2,'Pollo caribeño':1,'Alitas 5x':2},SUGBG={v:0};
 function bigNeed(ks){var p=0,a=0,w=false;ks.forEach(function(k){var n=ITEMS[k].n;if(/^Pollo entero/.test(n))w=true;if(PZ[n])p+=PZ[n]*qty[k];if(n==='Alitas 5x')a+=qty[k]});return w||p>=4}
